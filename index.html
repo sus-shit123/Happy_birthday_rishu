@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday, Rishu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep:    #1c1414;
+    --bg-mid:     #251a1a;
+    --bg-soft:    #2e2020;
+    --rose:       #c97b84;
+    --rose-light: #e8adb5;
+    --rose-pale:  #f2d0d5;
+    --blush:      #f7e8ea;
+    --sage:       #8aaa8c;
+    --sage-light: #b5ccb7;
+    --cream:      #fdf6f0;
+    --gold-warm:  #c9a96e;
+    --gold-soft:  #e8d5b0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 20%, #2e1f1f 0%, #1c1414 45%, #111010 100%);
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    position: relative;
+  }
+
+  /* Subtle particle field */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute;
+    background: var(--rose-pale);
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.7); }
+    50%       { opacity: 0.55; transform: scale(1.15); box-shadow: 0 0 6px var(--rose-pale); }
+  }
+
+  /* Floating petals / ornaments */
+  .ornament {
+    position: fixed;
+    color: var(--rose);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    opacity: 0.45;
+    text-shadow: 0 0 8px var(--rose-light);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    15%  { opacity: 0.5; }
+    85%  { opacity: 0.5; }
+    100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 30px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+
+  /* Refined frame */
+  .frame {
+    background: linear-gradient(145deg,
+      rgba(44,28,28,0.72) 0%,
+      rgba(28,18,18,0.85) 100%
+    );
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 6px;
+    padding: 55px 44px;
+    position: relative;
+    box-shadow:
+      0 0 60px rgba(201,121,132,0.12),
+      0 0 120px rgba(0,0,0,0.5),
+      inset 0 0 40px rgba(201,121,132,0.05);
+    backdrop-filter: blur(14px);
+  }
+  /* corner accents */
+  .frame::before, .frame::after {
+    content: '';
+    position: absolute;
+    width: 36px; height: 36px;
+    border-color: var(--gold-warm);
+    border-style: solid;
+    opacity: 0.55;
+  }
+  .frame::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .frame::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+  .greeting {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05em;
+    letter-spacing: 8px;
+    color: var(--rose-light);
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    opacity: 0.85;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+    color: var(--gold-warm);
+    opacity: 0.6;
+    font-size: 0.75em;
+    letter-spacing: 6px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    height: 1px;
+    width: 70px;
+    background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+    margin: 0 14px;
+    opacity: 0.7;
+  }
+
+  .name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5.2em;
+    background: linear-gradient(150deg, var(--rose-pale) 0%, var(--rose-light) 40%, var(--gold-soft) 80%, var(--rose-pale) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 6px 0 32px;
+    animation: shimmer 5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { filter: brightness(1); }
+    50%       { filter: brightness(1.18); }
+  }
+
+  /* ── CAKE ── */
+  .cake-stage {
+    margin: 28px auto 18px;
+    width: 280px; height: 320px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+  .cake-stage:hover { transform: translateY(-6px); }
+  .cake-stage > * { position: absolute; left: 50%; transform: translateX(-50%); }
+
+  .plate {
+    bottom: 0;
+    width: 278px; height: 16px;
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold-warm) 55%, #8a6f3e 100%);
+    border-radius: 50%;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.55), inset 0 -3px 8px rgba(0,0,0,0.3);
+  }
+
+  .tier {
+    border-radius: 6px 6px 4px 4px;
+    box-shadow: inset 0 -8px 18px rgba(0,0,0,0.28), 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .tier::before {
+    content: '';
+    position: absolute;
+    top: -7px; left: 0; right: 0;
+    height: 15px;
+    background: linear-gradient(180deg, var(--blush), var(--rose-pale));
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+  }
+  .tier::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 0; right: 0; height: 12px;
+    background:
+      radial-gradient(circle at 10% 0, var(--blush) 8px, transparent 9px),
+      radial-gradient(circle at 30% 0, var(--blush) 6px, transparent 7px),
+      radial-gradient(circle at 50% 0, var(--blush) 9px, transparent 10px),
+      radial-gradient(circle at 70% 0, var(--blush) 6px, transparent 7px),
+      radial-gradient(circle at 90% 0, var(--blush) 8px, transparent 9px);
+  }
+
+  /* rose-dusted tiers */
+  .tier-bottom {
+    bottom: 16px;
+    width: 240px; height: 90px;
+    background: linear-gradient(180deg, #6b3040 0%, #4a1f2a 100%);
+  }
+  .tier-middle {
+    bottom: 106px;
+    width: 190px; height: 75px;
+    background: linear-gradient(180deg, #7d3a4a 0%, #5c2433 100%);
+  }
+  .tier-top {
+    bottom: 181px;
+    width: 140px; height: 65px;
+    background: linear-gradient(180deg, #934055 0%, #6b2d3e 100%);
+  }
+
+  .candle {
+    bottom: 246px;
+    width: 10px; height: 44px;
+    background: linear-gradient(180deg, var(--blush), var(--rose-pale), var(--blush));
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+
+  .flame {
+    bottom: 290px;
+    width: 16px; height: 26px;
+    background: radial-gradient(ellipse at 50% 80%, #fff9e0 0%, #ffcc66 40%, #ff8c42 80%, #e85d3a 100%);
+    border-radius: 50% 50% 30% 30%;
+    box-shadow:
+      0 0 18px rgba(255,180,80,0.9),
+      0 0 40px rgba(255,130,60,0.55),
+      0 0 70px rgba(255,100,40,0.3);
+    animation: flicker 0.45s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1,   1)    rotate(-3deg); }
+    to   { transform: translateX(-50%) scale(1.1, 1.06) rotate(3deg); }
+  }
+  .flame.out { opacity: 0; transform: translateX(-50%) scale(0); transition: 0.5s; }
+
+  .smoke {
+    bottom: 293px;
+    width: 12px; height: 12px;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(220,210,205,0.5), transparent);
+    border-radius: 50%;
+  }
+  .smoke.show { animation: rise 2.2s ease-out forwards; }
+  @keyframes rise {
+    0%   { opacity: 0.7; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0;   transform: translateX(-50%) translateY(-85px) scale(3.5); }
+  }
+
+  .hint {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82em;
+    color: var(--rose-light);
+    letter-spacing: 2.5px;
+    margin: 12px 0 28px;
+    opacity: 0.75;
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 0.9; }
+  }
+
+  .message {
+    font-size: 1.25em;
+    line-height: 1.9;
+    color: rgba(253, 246, 240, 0.82);
+    font-style: italic;
+    margin: 22px 0;
+    padding: 0 22px;
+  }
+
+  .btn-row {
+    display: flex; gap: 14px;
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    background: transparent;
+    color: var(--rose-light);
+    border: 1px solid rgba(201,121,132,0.5);
+    padding: 13px 28px;
+    font-size: 0.82em;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,121,132,0.18), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .btn:hover {
+    color: var(--cream);
+    border-color: rgba(201,121,132,0.9);
+    box-shadow: 0 0 22px rgba(201,121,132,0.25);
+    transform: translateY(-2px);
+  }
+  .btn:hover::before { opacity: 1; }
+  .btn span { position: relative; z-index: 1; }
+
+  .secret {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.85s ease, padding 0.85s ease;
+    margin-top: 0;
+    background: linear-gradient(145deg, rgba(201,121,132,0.07), rgba(201,169,110,0.06));
+    border-radius: 4px;
+    border: 1px solid rgba(201,121,132,0.2);
+    padding: 0 32px;
+  }
+  .secret.open { max-height: 600px; padding: 32px; margin-top: 28px; }
+  .secret p { font-size: 1.15em; line-height: 1.85; color: rgba(253,246,240,0.85); }
+  .secret .signoff {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em;
+    color: var(--rose-light);
+    margin-top: 18px;
+    opacity: 0.9;
+  }
+
+  /* Confetti */
+  .confetti { position: fixed; pointer-events: none; z-index: 1000; }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh)  rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .greeting { font-size: 0.9em; letter-spacing: 5px; }
+    .name { font-size: 3.6em; }
+    .frame { padding: 36px 20px; }
+    .message { font-size: 1.05em; }
+    .cake-stage { transform: scale(0.84); transform-origin: top center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div class="frame">
+    <div class="greeting">Happy Birthday</div>
+    <div class="divider">✦</div>
+    <div class="name">Rishu</div>
+
+    <div class="cake-stage" onclick="blowCandle()">
+      <div class="plate"></div>
+      <div class="tier tier-bottom"></div>
+      <div class="tier tier-middle"></div>
+      <div class="tier tier-top"></div>
+      <div class="candle"></div>
+      <div class="flame" id="flame"></div>
+      <div class="smoke" id="smoke"></div>
+    </div>
+
+    <div class="hint" id="hint">✦ Tap the candle and make a wish ✦</div>
+
+    <p class="message">
+      "May your year ahead be as graceful as you are,<br>
+      filled with golden moments and quiet joys."
+    </p>
+
+    <div class="btn-row">
+      <button class="btn" onclick="celebrate()"><span>✦ Celebrate ✦</span></button>
+      <button class="btn" onclick="toggleSecret()"><span>✉ Open Letter</span></button>
+    </div>
+
+    <div class="secret" id="secret">
+      <p>
+        Dear Rishu,<br><br>
+        Some people walk into your world and quietly change the weather in it.
+        You're one of those people. Today the universe celebrates you —
+        and honestly, so do I, just a little louder than usual. ✦<br><br>
+        Wishing you a year as radiant as you are.
+      </p>
+      <div class="signoff">— with admiration</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Starfield — soft rose particles
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.2 + 0.4;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top  = Math.random() * 100 + 'vh';
+    s.style.animationDuration = (Math.random() * 3.5 + 2.5) + 's';
+    s.style.animationDelay   = (Math.random() * 4) + 's';
+    starsEl.appendChild(s);
+  }
+
+  // Floating ornaments
+  const symbols = ['✦','✧','❋','✿','◆','❀'];
+  function spawnOrnament() {
+    const o = document.createElement('div');
+    o.className = 'ornament';
+    o.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    o.style.left = Math.random() * 100 + 'vw';
+    o.style.fontSize = (Math.random() * 14 + 10) + 'px';
+    o.style.animationDuration = (Math.random() * 9 + 9) + 's';
+    document.body.appendChild(o);
+    setTimeout(() => o.remove(), 18000);
+  }
+  setInterval(spawnOrnament, 700);
+
+  // Candle blow
+  function blowCandle() {
+    const flame = document.getElementById('flame');
+    const smoke = document.getElementById('smoke');
+    const hint  = document.getElementById('hint');
+    if (!flame.classList.contains('out')) {
+      flame.classList.add('out');
+      smoke.classList.remove('show');
+      void smoke.offsetWidth;
+      smoke.classList.add('show');
+      hint.textContent = '✦ Your wish has been sent to the stars ✦';
+      burstConfetti();
+    } else {
+      flame.classList.remove('out');
+      hint.textContent = '✦ Tap the candle and make a wish ✦';
+    }
+  }
+
+  // Confetti — rose, blush, sage, warm gold
+  function burstConfetti() {
+    const colors = ['#c97b84','#e8adb5','#f2d0d5','#8aaa8c','#b5ccb7','#c9a96e','#e8d5b0','#fdf6f0'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      const size = Math.random() * 7 + 4;
+      c.style.width  = size + 'px';
+      c.style.height = (size * (Math.random() * 0.5 + 0.4)) + 'px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.left   = Math.random() * 100 + 'vw';
+      c.style.top    = '-20px';
+      c.style.borderRadius = Math.random() > 0.55 ? '50%' : '2px';
+      c.style.opacity = Math.random() * 0.45 + 0.45;
+      c.style.animation = `confettiFall ${Math.random() * 2.2 + 2.8}s linear forwards`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5500);
+    }
+  }
+
+  function celebrate() {
+    burstConfetti();
+    setTimeout(burstConfetti, 320);
+    setTimeout(burstConfetti, 660);
+  }
+
+  function toggleSecret() {
+    document.getElementById('secret').classList.toggle('open');
+  }
+
+  window.addEventListener('load', () => setTimeout(burstConfetti, 700));
+</script>
+
+</body>
+</html>
